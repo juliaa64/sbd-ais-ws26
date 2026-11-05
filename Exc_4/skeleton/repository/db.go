@@ -84,6 +84,22 @@ func prepopulate(dbConn *gorm.DB) error {
 	// todo create orders
 	// GORM documentation can be found here: https://gorm.io/docs/index.html
 
+	// Migrate drink the schema
+	dbConn.AutoMigrate(&model.Drink{})
+
+	// Create drinks
+	dbConn.Create(&model.Drink{Name: "Beer", Price: 2.00, Description: "Hagenberg Gold"})
+	dbConn.Create(&model.Drink{Name: "Spritzer", Price: 1.40, Description: "Wine with soda"})
+	dbConn.Create(&model.Drink{Name: "Coffee", Price: 0.00, Description: "Mifare isn't that secure ;)"})
+
+	// Migrate the order schema
+	dbConn.AutoMigrate(&model.Order{})
+
+	// Create orders
+	dbConn.Create(&model.Order{Amount: 25, DrinkID: 1})
+	dbConn.Create(&model.Order{Amount: 15, DrinkID: 2})
+	dbConn.Create(&model.Order{Amount: 10, DrinkID: 3})
+
 	return nil
 }
 

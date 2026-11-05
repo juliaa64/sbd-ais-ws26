@@ -12,6 +12,10 @@ The database shall be started as a docker container.
     - Use environment variables in db
     - Map the PostgreSQL storage (`/var/lib/postgresql/18/docker`) to a Docker volume to make it persistent
     - Connect a database viewer to the db ([GoLand](https://www.jetbrains.com/help/go/quick-start-with-database-functionality.html), [VSCode](https://marketplace.visualstudio.com/items?itemName=ms-ossdata.vscode-pgsql), [DBeaver](https://dbeaver.io/))
+  ```
+  # Answer
+  docker run --name postgres-db --env-file debug.env --network host -v pg-data:/var/lib/postgresql/18/docker postgres:18
+  ```
 - [ ] Prepopulate database in code
 - [ ] Create multi-stage Dockerfile
     - First stage (`builder`) should compile the application
