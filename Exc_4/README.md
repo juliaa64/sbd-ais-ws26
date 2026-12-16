@@ -13,7 +13,7 @@ The database shall be started as a docker container.
     - Map the PostgreSQL storage (`/var/lib/postgresql/18/docker`) to a Docker volume to make it persistent
     - Connect a database viewer to the db ([GoLand](https://www.jetbrains.com/help/go/quick-start-with-database-functionality.html), [VSCode](https://marketplace.visualstudio.com/items?itemName=ms-ossdata.vscode-pgsql), [DBeaver](https://dbeaver.io/))
   ```
-  # Answer
+  # Answer (run.sh)
   docker run --name postgres-db --env-file debug.env --network host -v pg-data:/var/lib/postgresql/18/docker postgres:18
   ```
 - [ ] Prepopulate database in code
@@ -26,7 +26,21 @@ The database shall be started as a docker container.
           - Use `alpine` as base image for the `run` stage
 - [ ] Build & run Orderservice container
   - Use environment variables in oderservice
+  ```
+  # Answer (run.sh)
+    docker build -t orderservice .
+    docker run -d --name orderservice --env-file debug.env --network host orderservice  
+  ```
 - [ ] Create scripts containing all commands you needed to build and run the orderservice as container and start the database.
+```
+    # Answer (git bash console)
+    sh run.sh
+    
+    # Check if it works
+    curl localhost:3000/api/menu            # debe devolver Beer, Spritzer y Coffee
+    curl localhost:3000/api/order/totalled  # 25, 15 y 10
+    docker logs orderservice
+```
 
 Environment variables:
 
