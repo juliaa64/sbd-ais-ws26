@@ -50,3 +50,9 @@ To manage local Docker containers in a convenient way,
 you can use [lazydocker](https://github.com/jesseduffield/lazydocker).
 
 Docker commands are documented here: [Docker](https://docs.docker.com/reference/cli/docker/) ([Cheatsheet](https://docs.docker.com/get-started/docker_cheatsheet.pdf)), [Docker Compose](https://docs.docker.com/reference/cli/docker/compose/)
+
+
+
+``` bash
+docker compose up
+```
